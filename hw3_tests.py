@@ -1,4 +1,4 @@
-mport data
+import data
 import build_data
 import unittest
 import hw3
