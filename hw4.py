@@ -17,10 +17,24 @@ def filterState(state: str) -> None:
     dataList = hw3.filter_by_state(dataList, "CA" )
     print("Filter: state == "+ state +" ("+ str(len(dataList)) +" entries)")
 
+def filterGreaterThan(type: str, field:str, number:int) -> None:
+    global dataList
+    newList = dataList.copy()
+    if (type != "Education" or "Ethnicity" or "Income"): # checks if type does not match the given types
+        print("Invalid Filter, try filtering by 'Education', 'Ethnicity', or 'Income'")
+    if number <= 0 or number >= 100: # checks if the percents are less than or equal to 0 and greater than or equal to 100
+        print("Invalid percentage, please use a number between 1 and 99") 
+    else:
+        if type == "Education":
+            newList = hw3.education_greater_than(newList, field, number)
+            if newList == []:
+                print("The field you were trying to filter is incorrect, please input a field that is case correct")
+            else:
+                print(dataList)
+ 
+ # TODO implement Ethnicity and Income Types
 
 
-    
-    
 def main() -> None:
     with open(sys.argv[1]) as userFile: #opens file
         for line in userFile: # reads each input line by line
