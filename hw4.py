@@ -2,6 +2,7 @@ import hw3
 import sys
 import data
 import build_data
+import re
 
 dataList = build_data.get_data()
 
@@ -11,16 +12,21 @@ def display() -> None:
 def populationTotal() -> None:
     print(hw3.population_total(dataList))
 
-def populationField()
+    
     
 def main() -> None:
-    with open(sys.argv[1]) as userFile:
-        for line in userFile:
-            print(line)   
+    with open(sys.argv[1]) as userFile: #opens file
+        for line in userFile: # reads each input line by line
+            res = re.split(r'[.:\n]', line) #splits the string at : and . and \n
+            print(res)
 
 if __name__ == '__main__':
     if len(sys.argv) == 2:
-        main()
+        try:
+            main()
+        except FileNotFoundError as esc:
+            print("Cannot Find File, please provide a valid file.")
+
     else:
         if len(sys.argv) == 1:
             print("Please Provide an Ops File")
