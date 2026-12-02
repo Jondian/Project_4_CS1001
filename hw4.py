@@ -12,6 +12,13 @@ def display() -> None:
 def populationTotal() -> None:
     print(hw3.population_total(dataList))
 
+def filterState(state: str) -> None:
+    global dataList
+    dataList = hw3.filter_by_state(dataList, "CA" )
+    print("Filter: state == "+ state +" ("+ str(len(dataList)) +" entries)")
+
+
+
     
     
 def main() -> None:
