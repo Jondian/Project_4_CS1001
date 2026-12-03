@@ -134,6 +134,7 @@ def main() -> None:
             inputParameters = re.split(r'[.:\n]', line) #splits the string at : and . and \n
             if len(inputParameters) > 5:
                 print("Too Many arguements! please reduce the amount of arguements in the ops file.")
+                continue
             match inputParameters[0]: # use match case to check which operation to execute
                 
                 case 'display':
