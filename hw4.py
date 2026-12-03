@@ -73,6 +73,8 @@ def filterLessThan(type: str, field:str, number:float) -> None:
         case _: # if for whatever reason, the type is not any of cases above
             raise ValueError("Invalid Filter, try filtering by 'Education', 'Ethnicies', or 'Income'")
 
+    print("Filter:" + field + " gt "+ str(number)+ "("+ str(len(dataList)) +" entries)")
+
 def percent(type:str, field:str) -> None:
    
     # Finds the percent of populations based on the given type (Education, Ethnicities, or Income)and the given Field (See List at lines 9-11 for supported inputs)
