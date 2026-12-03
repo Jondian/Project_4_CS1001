@@ -76,9 +76,6 @@ def filterLessThan(type: str, field:str, number:float) -> None:
 def percent(type:str, field:str) -> None:
    
     # Finds the percent of populations based on the given type (Education, Ethnicities, or Income)and the given Field (See List at lines 9-11 for supported inputs)
-    
-    if hw3.population_total(dataList) == 0:
-        raise ZeroDivisionError("Total Population is Zero, maybe you filtered out all the counties in the data?")
     match type:
 
         case "Education":
@@ -127,15 +124,14 @@ def population(type: str, field: str) -> None :
         
         case _ : # if for whatever reason, the type is not any of cases above
             raise ValueError("Invalid Filter, try filtering by 'Education', 'Ethnicies', or 'Income'")
-
-
+ 
  
 def main() -> None:
     with open(sys.argv[1]) as userFile: #opens file
         for line in userFile: # reads each input line by line
             inputParameters = re.split(r'[.:\n]', line) #splits the string at : and . and \n
-            print(inputParameters)
-            
+            if len(inputParameters) > 5:
+                print("Too Many arguements! please reduce the amount of arguements in the ops file.")
             match inputParameters[0]: # use match case to check which operation to execute
                 
                 case 'display':
@@ -154,13 +150,22 @@ def main() -> None:
                     filterState(str(inputParameters[1]))
                 
                 case 'filter-lt':
-                    filterLessThan(inputParameters[1],inputParameters[2],int(inputParameters[3]))
+                    try:
+                        filterLessThan(inputParameters[1],inputParameters[2],int(inputParameters[3]))
+                    except ValueError:
+                        print("Please Provide valid inputs")
+                    except TypeError:
+                        print("Please provide Integer/String")
                 
                 case 'filter-gt':
                     try:
                         filterGreaterThan(inputParameters[1],inputParameters[2],int(inputParameters[3]))
                     except ValueError:
-                        "Please Provide an integer"
+                        print("Please Provide valid inputs")
+                    except TypeError:
+                        print("Please provide Integer/String")
+                    
+                    
                 
                 case _:
                     print("Operation Type Invalid: please check spelling and punctuation")
