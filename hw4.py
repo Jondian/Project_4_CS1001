@@ -6,6 +6,10 @@ import re
 
 dataList = build_data.get_data()
 
+educationList = ["Bachelor's Degree or Higher","High School or Higher"]
+EthnicityList = ["American Indian and Alaska Native Alone", "Asian Alone", "Black Alone", "Hispanic or Latino", "Native Hawaiian and Other Pacific Islander Alone", "Two or More Races", "White Alone", "White Alone, not Hispanic or Latino",  ]
+povertyList = ["Persons Below Poverty Level"] 
+
 def display() -> None:
     print(dataList)
 
@@ -24,12 +28,18 @@ def filterGreaterThan(type: str, field:str, number:float) -> None:
     match type: # use match cases if match is equal to the case
 
         case 'Education':
-                dataList = hw3.education_greater_than(newList, field, number)
+            if field not in educationList:
+                raise ValueError("Invalid education field, try 'High School or Higher' or ' Bachelor's Degree or Higher'")
+            dataList = hw3.education_greater_than(newList, field, number)
 
-        case 'Ethnicity':
+        case 'Ethnicities':
+                if field not in EthnicityList:
+                    raise ValueError("Invalid ethnicity field, try something like 'Asian Alone' or 'White Alone' ")
                 dataList = hw3.ethnicity_greater_than(newList, field, number)
 
         case 'Income':
+                if field not in povertyList:
+                    raise ValueError("Invalid Poverty Field, try 'Persons Below Poverty Level'")
                 dataList = hw3.below_poverty_level_greater_than(newList, field, number)
             
         case _: # if for whatever reason, the type is not any of cases above
@@ -44,27 +54,82 @@ def filterLessThan(type: str, field:str, number:float) -> None:
     match type: # use match cases for each type of filter
 
         case 'Education':
-            if field != ("High School or Higher" or "Bachelor's Degree or Higher"): # if education does not filter with the specified fields, raise a value error
+            if field not in educationList:
                 raise ValueError("Invalid education field, try 'High School or Higher' or ' Bachelor's Degree or Higher'")
             dataList = hw3.education_less_than(dataList, field, number)
 
 
-        case 'Ethnicity':
-            if field == str(2):
+        case 'Ethnicities':
+            if field not in EthnicityList:
                 raise ValueError("Invalid ethnicity field, try something like 'Asian Alone' or 'White Alone' ")
             dataList = hw3.ethnicity_less_than(dataList, field, number)
 
 
         case 'Income':
-            if field != "Persons Below Poverty Level":
+            if field not in povertyList:
                 raise ValueError("Invalid Poverty Field, try 'Persons Below Poverty Level'")
             dataList = hw3.below_poverty_level_less_than(dataList, number)
 
         case _: # if for whatever reason, the type is not any of cases above
-            raise ValueError("Invalid Filter, try filtering by 'Education', 'Ethnicity', or 'Income'")
+            raise ValueError("Invalid Filter, try filtering by 'Education', 'Ethnicies', or 'Income'")
 
-    print("Filter:" + field + " gt "+ str(number)+ "(" + str(len(dataList)) + " entries)")
+def percent(type:str, field:str) -> None:
+   
+    # Finds the percent of populations based on the given type (Education, Ethnicities, or Income)and the given Field (See List at lines 9-11 for supported inputs)
+    
+    if hw3.population_total(dataList) == 0:
+        raise ZeroDivisionError("Total Population is Zero, maybe you filtered out all the counties in the data?")
+    match type:
 
+        case "Education":
+            if field not in educationList:
+                raise ValueError("Invalid education field, try 'High School or Higher' or ' Bachelor's Degree or Higher'")
+            
+            print("2014 "+ field + " percentage:" + str(hw3.percent_by_education(dataList, field)))
+        
+        case "Ethnicities":
+            if field not in EthnicityList:
+                raise ValueError("Invalid ethnicity field, try something like 'Asian Alone' or 'White Alone'")
+            
+            print("2014 "+ field + " percentage:" + str(hw3.percent_by_ethnicity(dataList, field)))
+        case "Income":
+            if field not in povertyList:
+                raise ValueError("Invalid Poverty Field, try 'Persons Below Poverty Level'")
+
+            print("2014 "+ field + " percentage: " + str(hw3.percent_below_poverty_level(dataList)))
+        
+        case _ : # if for whatever reason, the type is not any of cases above
+            raise ValueError("Invalid Filter, try filtering by 'Education', 'Ethnicies', or 'Income'")
+
+def population(type: str, field: str) -> None :
+        # Finds the percent of populations based on the given type (Education, Ethnicities, or Income)and the given Field (See List at lines 9-11 for supported inputs)
+    
+    if hw3.population_total(dataList) == 0:
+        raise ZeroDivisionError("Total Population is Zero, maybe you filtered out all the counties in the data?")
+    match type:
+
+        case "Education":
+            if field not in educationList:
+                raise ValueError("Invalid education field, try 'High School or Higher' or ' Bachelor's Degree or Higher'")
+            
+            print("2014 "+ field + " percentage: " + str(hw3.population_by_education(dataList, field)))
+        
+        case "Ethnicities":
+            if field not in EthnicityList:
+                raise ValueError("Invalid ethnicity field, try something like 'Asian Alone' or 'White Alone'")
+            
+            print("2014 "+ field + " percentage: " + str(hw3.population_by_ethnicity(dataList, field)))
+        case "Income":
+            if field not in povertyList:
+                raise ValueError("Invalid Poverty Field, try 'Persons Below Poverty Level'")
+
+            print("2014 "+ field +" percentage: " + str(hw3.population_below_poverty_level(dataList)))
+        
+        case _ : # if for whatever reason, the type is not any of cases above
+            raise ValueError("Invalid Filter, try filtering by 'Education', 'Ethnicies', or 'Income'")
+
+
+ 
 def main() -> None:
     with open(sys.argv[1]) as userFile: #opens file
         for line in userFile: # reads each input line by line
@@ -80,10 +145,10 @@ def main() -> None:
                     populationTotal()
                 
                 case 'population':
-                    print(inputParameters[0])
+                    population(inputParameters[1],inputParameters[2])
                 
                 case 'percent':
-                    print(inputParameters[0])
+                    percent(inputParameters[1],inputParameters[2])
                 
                 case 'filter-state':
                     filterState(str(inputParameters[1]))
