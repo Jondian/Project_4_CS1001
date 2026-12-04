@@ -33,17 +33,17 @@ def filterGreaterThan(type: str, field:str, number:float) -> None:
             dataList = hw3.education_greater_than(newList, field, number)
 
         case 'Ethnicities':
-                if field not in EthnicityList:
-                    raise ValueError("Invalid ethnicity field, try something like 'Asian Alone' or 'White Alone' ")
-                dataList = hw3.ethnicity_greater_than(newList, field, number)
+            if field not in EthnicityList:
+                raise ValueError("Invalid ethnicity field, try something like 'Asian Alone' or 'White Alone' ")
+            dataList = hw3.ethnicity_greater_than(newList, field, number)
 
         case 'Income':
-                if field not in povertyList:
-                    raise ValueError("Invalid Poverty Field, try 'Persons Below Poverty Level'")
-                dataList = hw3.below_poverty_level_greater_than(newList, field, number)
+            if field not in povertyList:
+                raise ValueError("Invalid Poverty Field, try 'Persons Below Poverty Level'")
+            dataList = hw3.below_poverty_level_greater_than(newList, field, number)
             
         case _: # if for whatever reason, the type is not any of cases above
-                print("Invalid Filter, try filtering by 'Education', 'Ethnicity', or 'Income'")
+                raise ValueError("Invalid Filter, try filtering by 'Education', 'Ethnicity', or 'Income'")
 
     print("Filter:" + field + " gt "+ str(number)+ "("+ str(len(dataList)) +" entries)")
 
@@ -111,30 +111,31 @@ def population(type: str, field: str) -> None :
             if field not in educationList:
                 raise ValueError("Invalid education field, try 'High School or Higher' or ' Bachelor's Degree or Higher'")
             
-            print("2014 "+ field + " percentage: " + str(hw3.population_by_education(dataList, field)))
+            print("2014 "+ field + " population: " + str(hw3.population_by_education(dataList, field)))
         
         case "Ethnicities":
             if field not in EthnicityList:
                 raise ValueError("Invalid ethnicity field, try something like 'Asian Alone' or 'White Alone'")
             
-            print("2014 "+ field + " percentage: " + str(hw3.population_by_ethnicity(dataList, field)))
+            print("2014 "+ field + " population: " + str(hw3.population_by_ethnicity(dataList, field)))
         case "Income":
             if field not in povertyList:
                 raise ValueError("Invalid Poverty Field, try 'Persons Below Poverty Level'")
 
-            print("2014 "+ field +" percentage: " + str(hw3.population_below_poverty_level(dataList)))
+            print("2014 "+ field +" population: " + str(hw3.population_below_poverty_level(dataList)))
         
         case _ : # if for whatever reason, the type is not any of cases above
             raise ValueError("Invalid Filter, try filtering by 'Education', 'Ethnicies', or 'Income'")
  
  
 def main() -> None:
-    with open(sys.argv[1]) as userFile: #opens file
+    with open(sys.argv[1], "r") as userFile: #opens file
         for line in userFile: # reads each input line by line
-            inputParameters = re.split(r'[.:\n]', line) #splits the string at : and . and \n
+            inputParameters = re.split(r'[.:\nz]', line) #splits the string at : and . and \n
             if len(inputParameters) > 5:
                 print("Too Many arguements! please reduce the amount of arguements in the ops file.")
                 continue
+           
             match inputParameters[0]: # use match case to check which operation to execute
                 
                 case 'display':
@@ -144,10 +145,16 @@ def main() -> None:
                     populationTotal()
                 
                 case 'population':
-                    population(inputParameters[1],inputParameters[2])
+                    try:
+                        population(inputParameters[1],inputParameters[2])
+                    except ValueError:
+                        print("Please check spelling or valid inputs")
                 
                 case 'percent':
-                    percent(inputParameters[1],inputParameters[2])
+                    try:
+                        percent(inputParameters[1],inputParameters[2])
+                    except ValueError:
+                        print("Please check spelling or valid inputs")
                 
                 case 'filter-state':
                     filterState(str(inputParameters[1]))
@@ -171,7 +178,7 @@ def main() -> None:
                     
                 
                 case _:
-                    print("Operation Type Invalid: please check spelling and punctuation")
+                    raise ("Operation Type Invalid: please check spelling and punctuation")
 
 
 if __name__ == '__main__':

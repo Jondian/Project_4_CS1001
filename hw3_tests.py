@@ -174,9 +174,8 @@ reduced_data = [
          'Population per Square Mile': 3.0},
         'WY')
     ]
-
+pass
 class TestCases(unittest.TestCase):
-    pass
 
     # Part 1
     # test population_total
